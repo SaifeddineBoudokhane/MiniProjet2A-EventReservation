@@ -45,10 +45,16 @@ class EventController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            if ($event->getSeats() <= 0) {
+                $this->addFlash('danger', 'No seats available for this event.');
+                return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+            }
+
+            $event->setSeats($event->getSeats() - 1);
             $this->entityManager->persist($reservation);
             $this->entityManager->flush();
 
-            $this->addFlash('success', 'Reservation submitted. We will confirm soon.');
+            $this->addFlash('success', 'Reservation confirmed! See you there.');
             return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
         }
 
