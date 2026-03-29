@@ -59,10 +59,18 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navContent">
-                <div class="navbar-nav ms-auto align-items-center">
+                <div class="navbar-nav ms-auto align-items-center gap-2">
                     <span class="me-3 text-warning small d-none d-lg-inline">Track. Reserve. Manage.</span>
+                    <a class="nav-link" href="{{ path('app_events') }}">Events</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a class="nav-link" href="{{ path('admin_dashboard') }}">Admin</a>
+                        <a class="nav-link" href="{{ path('admin_reservations_index') }}">Reservations</a>
+                    {% endif %}
                     {% if app.user %}
                         <a class="nav-link" href="{{ path('app_logout') }}">Logout</a>
+                    {% else %}
+                        <a class="nav-link" href="{{ path('app_login') }}">Login</a>
+                        <a class="nav-link" href="{{ path('app_register') }}">Register</a>
                     {% endif %}
                 </div>
             </div>
