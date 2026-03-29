@@ -24,9 +24,14 @@ class EventController extends AbstractController
     public function index(EventRepository $eventRepository): Response
     {
         $events = $eventRepository->findBy([], ['date' => 'ASC']);
+        $now = new \DateTime();
+
+        $upcoming = array_filter($events, static fn($event) => $event->getDate() === null || $event->getDate() >= $now);
+        $past = array_filter($events, static fn($event) => $event->getDate() && $event->getDate() < $now);
 
         return $this->render('events/index.html.twig', [
-            'events' => $events,
+            'upcomingEvents' => $upcoming,
+            'pastEvents' => $past,
         ]);
     }
 

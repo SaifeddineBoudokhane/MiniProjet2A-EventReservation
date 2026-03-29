@@ -16,24 +16,25 @@
             <a class="btn et-cta" href="{{ path('app_login') }}">Sign in</a>
         {% endif %}
     </div>
-
-    {% if events is empty %}
-        <div class="glass-panel p-4 text-center text-secondary">
-            No events yet. Check back soon.
+    {% if upcomingEvents is empty %}
+        <div class="glass-panel p-4 text-center text-secondary mb-4">
+            No upcoming events. Check back soon.
         </div>
     {% else %}
-        <div class="row g-4">
-            {% for event in events %}
+        <div class="row g-4 mb-5">
+            {% for event in upcomingEvents %}
                 <div class="col-md-4">
                     <div class="glass-panel p-4 h-100 position-relative">
                         <div class="position-absolute top-0 end-0 m-2 d-flex flex-column gap-1 align-items-end">
-                            {% if event.date and event.date|date('U') < 'now'|date('U') %}
-                                <span class="badge bg-secondary">Past</span>
-                            {% endif %}
                             {% if event.seats <= 0 %}
                                 <span class="badge bg-danger">Sold out</span>
                             {% endif %}
                         </div>
+                        {% if event.image %}
+                            <div class="mb-3" style="height: 160px; overflow: hidden; border-radius: 12px;">
+                                <img src="{{ event.image }}" alt="{{ event.title }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+                            </div>
+                        {% endif %}
                         <h3 class="mb-1">{{ event.title }}</h3>
                         <p class="text-secondary mb-2">{{ event.location }}</p>
                         <p class="small text-secondary mb-1">{{ event.date|date('F j, Y g:i A') }}</p>
@@ -43,6 +44,50 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="badge bg-info text-dark">Seats: {{ event.seats }}</span>
                             <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-sm et-cta">Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <div class="badge bg-secondary text-dark mb-2">Past</div>
+            <h2 class="mb-0">Past Events</h2>
+            <p class="text-secondary">Previously hosted experiences.</p>
+        </div>
+    </div>
+
+    {% if pastEvents is empty %}
+        <div class="glass-panel p-4 text-center text-secondary">
+            No past events listed yet.
+        </div>
+    {% else %}
+        <div class="row g-4">
+            {% for event in pastEvents %}
+                <div class="col-md-4">
+                    <div class="glass-panel p-4 h-100 position-relative">
+                        <div class="position-absolute top-0 end-0 m-2 d-flex flex-column gap-1 align-items-end">
+                            <span class="badge bg-secondary">Past</span>
+                            {% if event.seats <= 0 %}
+                                <span class="badge bg-danger">Sold out</span>
+                            {% endif %}
+                        </div>
+                        {% if event.image %}
+                            <div class="mb-3" style="height: 160px; overflow: hidden; border-radius: 12px;">
+                                <img src="{{ event.image }}" alt="{{ event.title }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+                            </div>
+                        {% endif %}
+                        <h3 class="mb-1">{{ event.title }}</h3>
+                        <p class="text-secondary mb-2">{{ event.location }}</p>
+                        <p class="small text-secondary mb-1">{{ event.date|date('F j, Y g:i A') }}</p>
+                        <p class="text-secondary">
+                            {{ event.description|length > 120 ? event.description|slice(0, 120) ~ '…' : event.description }}
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-info text-dark">Seats: {{ event.seats }}</span>
+                            <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-sm btn-outline-light">Details</a>
                         </div>
                     </div>
                 </div>
