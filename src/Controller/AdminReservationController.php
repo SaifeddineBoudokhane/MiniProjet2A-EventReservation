@@ -24,8 +24,23 @@ class AdminReservationController extends AbstractController
     {
         $reservations = $this->reservationRepository->findBy([], ['createdAt' => 'DESC']);
 
+        $grouped = [];
+        foreach ($reservations as $reservation) {
+            $event = $reservation->getEvent();
+            $eventId = $event?->getId() ?? 0;
+            $grouped[$eventId]['event'] = $event;
+            $grouped[$eventId]['items'][] = $reservation;
+        }
+
+        // Add counts for convenience
+        foreach ($grouped as &$group) {
+            $group['count'] = isset($group['items']) ? count($group['items']) : 0;
+            $group['seatsLeft'] = $group['event']?->getSeats();
+        }
+        unset($group);
+
         return $this->render('admin/reservations/index.html.twig', [
-            'reservations' => $reservations,
+            'groups' => $grouped,
         ]);
     }
 

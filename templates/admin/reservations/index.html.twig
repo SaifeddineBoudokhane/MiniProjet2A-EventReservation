@@ -16,41 +16,55 @@
         <div class="alert alert-success">{{ message }}</div>
     {% endfor %}
 
-    {% if reservations is empty %}
+    {% if groups is empty %}
         <div class="glass-panel p-4 text-center text-secondary">No reservations yet.</div>
     {% else %}
-        <div class="glass-panel p-0">
-            <table class="table table-dark table-hover mb-0 align-middle">
-                <thead>
-                    <tr>
-                        <th>Event</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Date</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                {% for reservation in reservations %}
-                    <tr>
-                        <td>{{ reservation.event ? reservation.event.title : '' }}</td>
-                        <td>{{ reservation.name }}</td>
-                        <td>{{ reservation.email }}</td>
-                        <td>{{ reservation.phone }}</td>
-                        <td>{{ reservation.createdAt ? reservation.createdAt|date('M j, Y H:i') : '' }}</td>
-                        <td class="text-end">
-                            <a class="btn btn-sm btn-outline-light" href="{{ path('admin_reservations_show', {id: reservation.id}) }}">View</a>
-                            <form method="post" action="{{ path('admin_reservations_delete', {id: reservation.id}) }}" class="d-inline" onsubmit="return confirm('Delete this reservation?');">
-                                <input type="hidden" name="_token" value="{{ csrf_token('delete_reservation_' ~ reservation.id) }}">
-                                <button class="btn btn-sm btn-danger">Delete</button>
-                            </form>
-                        </td>
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
-        </div>
+        {% for group in groups %}
+            <div class="glass-panel p-4 mb-4">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div>
+                        <span class="badge bg-info text-dark">Event</span>
+                        <h3 class="m-0">{{ group.event ? group.event.title : 'Unknown event' }}</h3>
+                        <p class="text-secondary mb-0 small">{{ group.event and group.event.date ? group.event.date|date('F j, Y g:i A') : 'No date' }} · {{ group.event ? group.event.location : '' }}</p>
+                        <p class="text-secondary mb-0 small">Reservations: {{ group.count|default(0) }} | Seats left: {{ group.seatsLeft is not null ? group.seatsLeft : 'n/a' }}</p>
+                    </div>
+                    {% if group.event %}
+                        <a class="btn btn-sm btn-outline-light" href="{{ path('admin_events_show', {id: group.event.id}) }}">Event details</a>
+                    {% endif %}
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for reservation in group.items %}
+                            <tr>
+                                <td>{{ reservation.name }}</td>
+                                <td>{{ reservation.email }}</td>
+                                <td>{{ reservation.phone }}</td>
+                                <td>{{ reservation.createdAt ? reservation.createdAt|date('M j, Y H:i') : '' }}</td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-light" href="{{ path('admin_reservations_show', {id: reservation.id}) }}">View</a>
+                                    <form method="post" action="{{ path('admin_reservations_delete', {id: reservation.id}) }}" class="d-inline" onsubmit="return confirm('Delete this reservation?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_reservation_' ~ reservation.id) }}">
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endfor %}
     {% endif %}
 </div>
 {% endblock %}
