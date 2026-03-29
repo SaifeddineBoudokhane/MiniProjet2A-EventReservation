@@ -34,7 +34,7 @@
                         </p>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="badge bg-info text-dark">Seats: {{ event.seats }}</span>
-                            <a href="#" class="btn btn-sm et-cta">Reserve</a>
+                            <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-sm et-cta">Details</a>
                         </div>
                     </div>
                 </div>

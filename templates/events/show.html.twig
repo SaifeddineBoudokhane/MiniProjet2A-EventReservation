@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.title }} · Event Tracker{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="glass-panel p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div>
+                        <span class="badge bg-warning text-dark">Featured</span>
+                        <h1 class="mt-2 mb-1">{{ event.title }}</h1>
+                        <p class="text-secondary mb-1">{{ event.date ? event.date|date('F j, Y g:i A') : '' }} · {{ event.location }}</p>
+                        <p class="text-secondary">Seats: {{ event.seats }}</p>
+                    </div>
+                    {% if event.image %}
+                        <div class="ms-3" style="width: 140px;">
+                            <img src="{{ event.image }}" alt="{{ event.title }}" class="img-fluid rounded">
+                        </div>
+                    {% endif %}
+                </div>
+                <p class="mt-3">{{ event.description }}</p>
+            </div>
+        </div>
+        <div class="col-lg-5" id="reserve">
+            <div class="glass-panel p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <span class="badge bg-info text-dark">Reserve</span>
+                        <p class="text-secondary mb-0 small">Secure your spot for this event.</p>
+                    </div>
+                    <a href="{{ path('app_events') }}" class="btn btn-outline-light btn-sm">Back to list</a>
+                </div>
+
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+
+                {{ form_start(form) }}
+                <div class="mb-3">{{ form_row(form.name) }}</div>
+                <div class="mb-3">{{ form_row(form.email) }}</div>
+                <div class="mb-3">{{ form_row(form.phone) }}</div>
+                <button class="btn et-cta w-100">Submit reservation</button>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
