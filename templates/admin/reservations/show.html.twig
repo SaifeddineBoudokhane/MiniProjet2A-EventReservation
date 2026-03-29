@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reservation · Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <a href="{{ path('admin_reservations_index') }}" class="btn btn-outline-light me-2">← Back</a>
+            <h1 class="d-inline">Reservation</h1>
+        </div>
+        <form method="post" action="{{ path('admin_reservations_delete', {id: reservation.id}) }}" onsubmit="return confirm('Delete this reservation?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete_reservation_' ~ reservation.id) }}">
+            <button class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+
+    <div class="glass-panel p-4">
+        <div class="mb-2"><strong>Event:</strong> {{ reservation.event ? reservation.event.title : '—' }}</div>
+        <div class="mb-2"><strong>When:</strong> {{ reservation.event and reservation.event.date ? reservation.event.date|date('F j, Y g:i A') : '—' }}</div>
+        <div class="mb-2"><strong>Location:</strong> {{ reservation.event ? reservation.event.location : '—' }}</div>
+        <div class="mb-2"><strong>Name:</strong> {{ reservation.name }}</div>
+        <div class="mb-2"><strong>Email:</strong> {{ reservation.email }}</div>
+        <div class="mb-2"><strong>Phone:</strong> {{ reservation.phone }}</div>
+        <div class="text-secondary"><small>Created: {{ reservation.createdAt ? reservation.createdAt|date('F j, Y g:i A') : '—' }}</small></div>
+    </div>
+</div>
+{% endblock %}
