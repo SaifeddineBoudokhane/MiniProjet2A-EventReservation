@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Event Tracker{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        :root {
+            --et-primary: #0f766e;
+            --et-accent: #d97706;
+            --et-dark: #0b1e26;
+        }
+        body {
+            font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(13,148,136,0.08), transparent 25%),
+                        radial-gradient(circle at 80% 0%, rgba(217,119,6,0.08), transparent 28%),
+                        #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(120deg, var(--et-primary), #115e59 55%, #0f172a);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+        }
+        .navbar-brand {
+            letter-spacing: 0.04em;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .nav-link { color: #d1fae5; }
+        .nav-link:hover { color: #fbbf24; }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+        }
+        .et-cta {
+            background: linear-gradient(120deg, var(--et-accent), #f59e0b);
+            border: none;
+            color: #0b1e26;
+            font-weight: 600;
+        }
+        .et-cta:hover { filter: brightness(1.05); color: #0b1e26; }
+        a { color: #fbbf24; }
+        a:hover { color: #fde68a; }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Event Tracker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContent">
+                <div class="navbar-nav ms-auto align-items-center">
+                    <span class="me-3 text-warning small d-none d-lg-inline">Track. Reserve. Manage.</span>
+                    {% if app.user %}
+                        <a class="nav-link" href="{{ path('app_logout') }}">Logout</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block body %}{% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin · Event Tracker{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="badge bg-warning text-dark">Admin</span>
+        <h1 class="m-0">Command Center</h1>
+    </div>
+    <p class="text-secondary">Monitor events, reservations, and keep Event Tracker humming.</p>
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="glass-panel p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h3 class="m-0">Events</h3>
+                    <span class="badge bg-success">Live</span>
+                </div>
+                <p class="text-secondary mt-2">Create, edit, and spotlight upcoming experiences.</p>
+                <a href="{{ path('admin_events') }}" class="btn et-cta mt-2 w-100">Manage Events</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-panel p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h3 class="m-0">Reservations</h3>
+                    <span class="badge bg-info text-dark">Flow</span>
+                </div>
+                <p class="text-secondary mt-2">Track attendees and confirmations in real time.</p>
+                <a href="{{ path('admin_reservations') }}" class="btn et-cta mt-2 w-100">View Reservations</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
