@@ -45,6 +45,11 @@ class EventController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            if ($event->getDate() && $event->getDate() < new \DateTime()) {
+                $this->addFlash('danger', 'This event has already passed.');
+                return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);
+            }
+
             if ($event->getSeats() <= 0) {
                 $this->addFlash('danger', 'No seats available for this event.');
                 return $this->redirectToRoute('app_event_show', ['id' => $event->getId()]);

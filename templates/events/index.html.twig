@@ -26,9 +26,14 @@
             {% for event in events %}
                 <div class="col-md-4">
                     <div class="glass-panel p-4 h-100 position-relative">
-                        {% if event.seats <= 0 %}
-                            <span class="position-absolute top-0 end-0 m-2 badge bg-danger">Sold out</span>
-                        {% endif %}
+                        <div class="position-absolute top-0 end-0 m-2 d-flex flex-column gap-1 align-items-end">
+                            {% if event.date and event.date|date('U') < 'now'|date('U') %}
+                                <span class="badge bg-secondary">Past</span>
+                            {% endif %}
+                            {% if event.seats <= 0 %}
+                                <span class="badge bg-danger">Sold out</span>
+                            {% endif %}
+                        </div>
                         <h3 class="mb-1">{{ event.title }}</h3>
                         <p class="text-secondary mb-2">{{ event.location }}</p>
                         <p class="small text-secondary mb-1">{{ event.date|date('F j, Y g:i A') }}</p>

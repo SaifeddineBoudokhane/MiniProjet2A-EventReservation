@@ -40,7 +40,9 @@
                     <div class="alert alert-danger">{{ message }}</div>
                 {% endfor %}
 
-                {% if event.seats > 0 %}
+                {% if event.date and event.date|date('U') < 'now'|date('U') %}
+                    <div class="alert alert-warning mb-0">This event has already passed.</div>
+                {% elseif event.seats > 0 %}
                     {{ form_start(form) }}
                     <div class="mb-3">{{ form_row(form.name) }}</div>
                     <div class="mb-3">{{ form_row(form.email) }}</div>
