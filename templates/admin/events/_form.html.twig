@@ -1,0 +1,39 @@
+{{ form_start(form, {attr: {'class': 'needs-validation', novalidate: 'novalidate'}}) }}
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="glass-panel p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <span class="badge bg-warning text-dark">Details</span>
+                    <p class="text-secondary mb-0 small">Title, schedule, and venue.</p>
+                </div>
+                <span class="badge bg-secondary">Step 1</span>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">{{ form_row(form.title) }}</div>
+                <div class="col-md-6">{{ form_row(form.location) }}</div>
+                <div class="col-md-6">{{ form_row(form.date) }}</div>
+                <div class="col-md-6">{{ form_row(form.seats) }}</div>
+                <div class="col-12">{{ form_row(form.image) }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-panel p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <span class="badge bg-info text-dark">Story</span>
+                    <p class="text-secondary mb-0 small">Describe why attendees should join.</p>
+                </div>
+                <span class="badge bg-secondary">Step 2</span>
+            </div>
+            {{ form_row(form.description) }}
+            <div class="small text-secondary mt-2">Keep it concise; this appears on listings.</div>
+        </div>
+    </div>
+</div>
+<div class="d-flex justify-content-between mt-3">
+    <a href="{{ path('admin_events_index') }}" class="btn btn-outline-light">Back</a>
+    <button class="btn et-cta">{{ button_label|default('Save') }}</button>
+</div>
+{{ form_end(form) }}

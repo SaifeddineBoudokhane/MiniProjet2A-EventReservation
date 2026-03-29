@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New event · Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex align-items-center gap-3 mb-3">
+        <a href="{{ path('admin_events_index') }}" class="btn btn-outline-light">← Back</a>
+        <h1 class="m-0">Create event</h1>
+    </div>
+    {% include 'admin/events/_form.html.twig' with {form: form, button_label: 'Create'} %}
+</div>
+{% endblock %}
